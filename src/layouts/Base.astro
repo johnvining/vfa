@@ -9,6 +9,8 @@ interface Props {
 }
 
 const { title, description = '', keywords = '', activePage = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '.htm').replace(/\/index\.htm$/, '/'), Astro.site).href;
+const ogImage = new URL(`${import.meta.env.BASE_URL}Vining-Logo-Transparency.png`, Astro.site).href;
 ---
 
 <html lang="en">
@@ -21,7 +23,17 @@ const { title, description = '', keywords = '', activePage = '' } = Astro.props;
    {keywords && <meta name="keywords" content={keywords}>}
    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}Vining-Logo-Transparency.png`} />
    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}style.css`} />
-   <link rel="canonical" href={new URL(Astro.url.pathname.replace(/\.html$/, '.htm').replace(/\/index\.htm$/, '/'), Astro.site).href} />
+   <link rel="canonical" href={canonical} />
+   <meta property="og:type" content="website" />
+   <meta property="og:site_name" content="Vining Family Association" />
+   <meta property="og:title" content={title} />
+   {description && <meta property="og:description" content={description} />}
+   <meta property="og:url" content={canonical} />
+   <meta property="og:image" content={ogImage} />
+   <meta name="twitter:card" content="summary" />
+   <meta name="twitter:title" content={title} />
+   {description && <meta name="twitter:description" content={description} />}
+   <meta name="twitter:image" content={ogImage} />
    <slot name="head" />
 </head>
 
